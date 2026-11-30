@@ -69,6 +69,13 @@ PACKAGES=(
   "local|chuwi-hibox-firmware|"
   "aur|yt-tui|"
   "aur|radio-tui|"
+  # Sony Sixaxis (PS3 controller) pairing tools. The upstream repo carries a
+  # PKGBUILD, so it builds from source like the other upstream packages here.
+  # Master, not the v0.2.0 tag: that tag's PKGBUILD still says pkgver=0.1.0
+  # and sources the 0.1.0 tarball, so pinning it would build the old code
+  # without the Bluetooth listing. The GTK front end needs xapp and gtk3;
+  # the ncurses front end (sixaxis-tui) is what the control center launches.
+  "upstream|https://github.com/Twilight0/sixaxis-tools.git|sixaxis-tools|"
 )
 
 echo "=== AliveOS Package Repository Builder ==="
