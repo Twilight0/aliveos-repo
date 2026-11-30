@@ -1,0 +1,33 @@
+# Maintainer: Twilight0 <https://github.com/Twilight0>
+#
+# Local copy of the AUR zenity-gtk3 package, tracking upstream zenity.
+pkgname=zenity-gtk3
+pkgver=3.44.6
+pkgrel=1
+pkgdesc="Display graphical dialog boxes from shell scripts. GTK3 version."
+url="https://gitlab.gnome.org/GNOME/zenity"
+arch=(x86_64)
+license=(LGPL-2.1-or-later)
+depends=('gtk3' 'perl')
+makedepends=('help2man' 'meson' 'util-linux' 'yelp-tools' 'itstool')
+conflicts=('zenity')
+provides=('zenity')
+source=(https://gitlab.gnome.org/GNOME/zenity/-/archive/${pkgver}/zenity-${pkgver}.tar.gz)
+sha512sums=('d378e1ac660a5f3f48110e8ad889202efb825497976b572b2b8fb4312c991e83644218ff56f088fd0146006b162acce5aee00c04a7307998cc333729db69cb72')
+
+prepare() {
+  cd "${srcdir}/zenity-${pkgver}"
+}
+
+build() {
+  arch-meson zenity-${pkgver} build
+  meson compile -C build
+}
+
+check() {
+  meson test -C build --print-errorlogs
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+}

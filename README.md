@@ -7,6 +7,7 @@ It is automatically compiled and updated via **GitHub Actions** and hosted using
 ## Packages Included
 
 1. **`aliveos-assets`** - Custom icon themes and graphic assets for AliveOS.
+   - Also shipped: **`ffmpeg7.1`** (FFmpeg 7.1.x with the Arch VAAPI/svt-av1/glslang patches), **`zenity-gtk3`** (GTK3 build of GNOME Zenity), **`9router-go`** (lightweight Go AI API proxy gateway and token saver).
 2. **`blender-3.6-lts`** - Full-featured 3D creation suite (official 3.6 LTS release).
 3. **`blender-4.5-lts`** - Full-featured 3D creation suite (official 4.5 LTS release).
 4. **`cinnamon-aliveos`** - Cinnamon desktop environment for AliveOS with Zenity GTK3 dialogs and custom enhancements.

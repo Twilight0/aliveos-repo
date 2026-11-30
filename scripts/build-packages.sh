@@ -35,7 +35,7 @@ PACKAGES=(
   "aur|xlibre-video-nouveau|"
   "aur|xlibre-video-vesa|"
   "aur|xlibre-video-fbdev|"
-  "aur|zenity-gtk3|"
+  "local|zenity-gtk3|"
   "aur|xdg-desktop-portal-aliveos|"
   "aur|nerd-dictation-git|nerd-dictation"
   # Piper neural TTS: Greek voices.
@@ -50,6 +50,7 @@ PACKAGES=(
   "upstream|https://github.com/Twilight0/aliveos-assets.git|aliveos-assets|"
   "aur|grub-silent|"
   "local|valuate|"
+  "local|9router-go|"
   "aur|muse-code-bin|"
   "aur|agentty-bin|"
   "upstream|https://github.com/Twilight0/Skript.git|skript|"
@@ -61,7 +62,7 @@ PACKAGES=(
   "aur|mcp-kodi|"
   "aur|blender-3.6-lts-bin|blender-3.6-lts"
   "aur|blender-4.5-lts-bin|blender-4.5-lts"
-  "aur|ffmpeg7.1|"
+  "local|ffmpeg7.1|"
   "upstream|https://github.com/httptoolkit/httptoolkit-desktop.git|httptoolkit|"
   "upstream|https://github.com/Twilight0/xconnect.git|xconnect|"
   "upstream|https://github.com/Twilight0/polkit-aliveos.git|polkit-aliveos|"
@@ -90,41 +91,49 @@ scan_pkgbuild() {
 
   echo "  Scanning PKGBUILD for security issues..."
 
+  # Scan only the code, not the comments: upstream PKGBUILDs carry all
+  # sorts of harmless text in comments (an encoded email address, a note
+  # about a base64 line, ...) that would otherwise trip the rules below.
+  local code
+  code="$(sed 's/#.*$//' "$pkgbuild")"
+
   # Check for known malicious npm packages (Atomic Arch attack)
-  if grep -qi "atomic-lockfile\|js-digest" "$pkgbuild"; then
+  if grep -qi "atomic-lockfile\|js-digest" <<<"$code"; then
     echo "  CRITICAL: Known malicious npm package detected (atomic-lockfile/js-digest)"
     issues=$((issues + 1))
   fi
 
   # Check for npm install in non-JavaScript packages
-  if grep -qi "npm install\|npm i " "$pkgbuild"; then
-    # Allow if package name suggests it's a JS/Node project
-    if ! echo "$pkg_name" | grep -qi "node\|npm\|js\|javascript"; then
+  if grep -qi "npm install\|npm i " <<<"$code"; then
+    # Allow if the package name suggests it's a JS/Node project, or if its
+    # dependencies show it actually is one (nodejs, npm, electron, ...).
+    if ! echo "$pkg_name" | grep -qi "node\|npm\|js\|javascript" &&
+       ! grep -qiE "(depends|makedepends)=.*\b(nodejs|npm|electron)\b" <<<"$code"; then
       echo "  WARNING: npm install found in non-JavaScript package"
       issues=$((issues + 1))
     fi
   fi
 
   # Check for suspicious download patterns
-  if grep -qiE "curl.*\|.*sh|wget.*\|.*sh|bash.*-c.*curl\|bash.*-c.*wget" "$pkgbuild"; then
+  if grep -qiE "curl.*\|.*sh|wget.*\|.*sh|bash.*-c.*curl\|bash.*-c.*wget" <<<"$code"; then
     echo "  WARNING: Suspicious curl/wget pipe to shell detected"
     issues=$((issues + 1))
   fi
 
   # Check for base64 decode (common obfuscation)
-  if grep -qi "base64.*-d\|base64.*--decode" "$pkgbuild"; then
+  if grep -qi "base64.*-d\|base64.*--decode" <<<"$code"; then
     echo "  WARNING: base64 decode detected (possible obfuscation)"
     issues=$((issues + 1))
   fi
 
   # Check for encoded executables
-  if grep -qiE "echo.*\\\\x[0-9a-f]{2}.*>.*\.sh\|printf.*\\\\x[0-9a-f]{2}" "$pkgbuild"; then
+  if grep -qiE "echo.*\\\\x[0-9a-f]{2}.*>.*\.sh\|printf.*\\\\x[0-9a-f]{2}" <<<"$code"; then
     echo "  WARNING: Encoded executable content detected"
     issues=$((issues + 1))
   fi
 
   # Check for /dev/tcp (reverse shell indicator)
-  if grep -qi "/dev/tcp/" "$pkgbuild"; then
+  if grep -qi "/dev/tcp/" <<<"$code"; then
     echo "  CRITICAL: /dev/tcp detected (possible reverse shell)"
     issues=$((issues + 1))
   fi

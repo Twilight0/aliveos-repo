@@ -23,6 +23,13 @@ jobs:
         run: |
           pacman -Sy --noconfirm git base-devel sudo binutils libarchive grep intltool glib2-devel python clang libxml2
 
+      - name: Install Bun
+        # bun builds the 9router-go web SPA assets.
+        run: |
+          pacman -Sy --noconfirm nodejs npm
+          npm install -g bun
+          bun --version
+
       - name: Checkout Code
         uses: actions/checkout@v4
 
