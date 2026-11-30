@@ -63,7 +63,7 @@ PACKAGES=(
   "aur|blender-3.6-lts-bin|blender-3.6-lts"
   "aur|blender-4.5-lts-bin|blender-4.5-lts"
   "local|ffmpeg7.1|"
-  "upstream|https://github.com/httptoolkit/httptoolkit-desktop.git|httptoolkit|"
+  "aur|httptoolkit|"
   "upstream|https://github.com/Twilight0/xconnect.git|xconnect|"
   "upstream|https://github.com/Twilight0/polkit-aliveos.git|polkit-aliveos|"
   "local|chuwi-hibox-firmware|"
