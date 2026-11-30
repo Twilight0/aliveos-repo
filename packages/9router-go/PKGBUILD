@@ -10,18 +10,11 @@ makedepends=('git' 'go')
 options=('!strip' '!debug')
 backup=('etc/default/9router-go')
 source=("git+https://github.com/luqman-v1/9router-go.git"
-        "32bit-arm-int-overflow.patch"
         "9router-go.service"
         "9router-go.default")
 sha256sums=('SKIP'
             'SKIP'
-            'SKIP'
             'SKIP')
-
-prepare() {
-  cd "${srcdir}/9router-go"
-  patch -Np1 -i "${srcdir}/32bit-arm-int-overflow.patch"
-}
 
 build() {
   cd "${srcdir}/9router-go"
