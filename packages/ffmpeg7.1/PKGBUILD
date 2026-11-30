@@ -126,15 +126,11 @@ source=(
   0010-fix_build_with_v4l2_1.30.patch
   0020-Add-av_stream_get_first_dts-for-Chromium.patch
   0030-avcodec-libsvtav1-unbreak-build-with-latest-svtav1.patch
-  '0040-ffmpeg-glslang16-fix.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/f1e9032a2000b8b885cffd6fed8eacd47b37673f'
-  '0050-ffmpeg-svt-av1-4.0-fix.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/a5d4c398b411a00ac09d8fe3b66117222323844c'
 )
 b2sums=('0574ae9563eede29c47b1e46d7ae9fac1cdfb1669b6007c3d37c19545081329185cc9c0b4899e992d995a36c5f4cc7d6b28cd136622bf58aae9b09b5ed6a607d'
         'a713b3a4243cc5de3867f7c210172c094f50bd614c0c8be2c99d6161b06d43d9183ae9c442ac3056bfe06c28419e276d129b1235471466eedd340bf0c4780acb'
         'e5f7b79f7731be9ee5a7280a9221fb531ac5a2d9820fc5870b68b0eabea667dfbe8f39f41c1e1763a4c84982896afaa54c81ff57847d203b70afafd726689e5d'
-        'a32aeff68032a78d661011654bbdba138002833f7d17d23bba6f95479ca22bef5697eb9e7e4cb9e0b5140fc23eab3aab16fc60962d62809c3c02f890599a8332'
-        '3e247ecf7c692d28fc226315d5807c8605c2b1926289b08182f1703eb888b7ca3f68e9cfe42a5897413eed05200206feed04aa37776efcc04aa39cd920cbff68'
-        'bccad8259721e6991e4da9d97ff748cfbc82ffffe4a4e20e5ec8593a50afc482c1c0764420bf12388829ed7da08cc2eac192b1ecbe51180d4427165863baa7c7')
+        'a32aeff68032a78d661011654bbdba138002833f7d17d23bba6f95479ca22bef5697eb9e7e4cb9e0b5140fc23eab3aab16fc60962d62809c3c02f890599a8332')
 validpgpkeys=(DD1EC9E8DE085C629B3E1846B18E8928B3948D64) # Michael Niedermayer <michael@niedermayer.cc>
 
 prepare() {
@@ -151,11 +147,8 @@ prepare() {
   # Taken from https://github.com/FFmpeg/FFmpeg/commit/d1ed5c06e3edc5f2b5f3664c80121fa55b0baa95.patch
   git apply -3 ../0030-avcodec-libsvtav1-unbreak-build-with-latest-svtav1.patch
 
-  # Fix build fail when compiling with glslang >= 16.0
-  patch -Np1 -i "${srcdir}/0040-ffmpeg-glslang16-fix.patch"
-
-  # Fix build fail when compiling with libsvtav1 >= 4
-  patch -Np1 -i "${srcdir}/0050-ffmpeg-svt-av1-4.0-fix.patch"
+  # The glslang >= 16 fix and the svt-av1 4.0 rename are already upstream
+  # in n7.1.5, so they are not applied here.
   
   # VAAPI HEVC encode alignment fix
   git cherry-pick -n bcfbf2bac8f9eeeedc407b40596f5c7aaa0d5b47
