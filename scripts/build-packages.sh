@@ -205,6 +205,30 @@ import_validpgpkeys() {
   done
 }
 
+# Import PGP keys and run makepkg (hardened against flaky/stalled SourceForge mirrors)
+run_makepkg_hardened() {
+  local pkg="${1:-}"
+  import_validpgpkeys
+  if [[ "$pkg" == "linux-xanmod-lts-linux-bin-x64v2" ]]; then
+    local sf_dlagent='https::/usr/bin/curl -qgqb "" -fL --retry 5 --retry-delay 5 --speed-time 30 --speed-limit 50000 -o %o %u'
+    local dl_ok=0 attempt
+    for attempt in 1 2 3; do
+      echo "Verifying/downloading $pkg sources (attempt $attempt/3)..."
+      if DLAGENTS=("$sf_dlagent") makepkg --verifysource --noconfirm; then
+        dl_ok=1
+        break
+      fi
+      rm -f ./*.deb ./*.deb.part
+      sleep 5
+    done
+    if [[ "$dl_ok" -ne 1 ]]; then
+      echo "ERROR: Failed to fetch/verify $pkg sources after 3 attempts."
+      return 1
+    fi
+  fi
+  makepkg --syncdeps --noconfirm --nocheck --clean
+}
+
 # Build all packages sequentially
 for item in "${PACKAGES[@]}"; do
   IFS='|' read -r type pkg_name target_name <<< "$item"
@@ -270,8 +294,7 @@ for item in "${PACKAGES[@]}"; do
     fi
 
     # Run makepkg
-    import_validpgpkeys
-    makepkg --syncdeps --noconfirm --nocheck --clean
+    run_makepkg_hardened "$pkg_name"
     
     echo "Copying built packages to $OUTPUT_DIR..."
     cp *.pkg.tar.zst "$OUTPUT_DIR/"
@@ -363,8 +386,7 @@ for item in "${PACKAGES[@]}"; do
     fi
 
     # Run makepkg
-    import_validpgpkeys
-    makepkg --syncdeps --noconfirm --nocheck --clean
+    run_makepkg_hardened "$pkg_name"
 
     # Copy built packages to output directory
     echo "Copying built packages to $OUTPUT_DIR..."
@@ -569,8 +591,7 @@ PYEOF
     fi
 
     # Run makepkg
-    import_validpgpkeys
-    makepkg --syncdeps --noconfirm --nocheck --clean
+    run_makepkg_hardened "$pkg_name"
 
     # Copy built packages to output directory
     echo "Copying built packages to $OUTPUT_DIR..."
