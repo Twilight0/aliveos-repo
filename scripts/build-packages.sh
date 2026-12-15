@@ -19,7 +19,7 @@ PACKAGES=(
   "aur|xlibre-xserver|"
   "local|nouveau-xanmod-lts-x64v2|"
   "aur|nouveau-dkms|"
-  "local|nouveau-utils|"
+  "aur|nouveau-utils|"
   "release|Twilight0/mesa-aliveos|mesa-aliveos|"
   "release|Twilight0/vulkan-nouveau-aliveos|vulkan-nouveau-aliveos|"
   "local|dell-xps-brightness-xanmod-lts-x64v2|"
@@ -49,12 +49,12 @@ PACKAGES=(
   "aur|piper-voices-el-gr|"
   "upstream|https://github.com/Twilight0/aliveos-assets.git|aliveos-assets|"
   "aur|grub-silent|"
-  "local|valuate|"
-  "local|9router-go|"
+  "aur|valuate|"
+  "aur|9router-go|"
   "aur|muse-code-bin|"
   "aur|agentty-bin|"
-  "upstream|https://github.com/Twilight0/Skript.git|skript|"
-  "upstream|https://github.com/Twilight0/respite.git|respite|"
+  "aur|skript|"
+  "aur|respite|"
   "aur|graphite-gtk-theme-git|"
   "aur|tela-icon-theme|"
   "aur|sdb-bin|"
@@ -64,9 +64,9 @@ PACKAGES=(
   "aur|blender-4.5-lts-bin|blender-4.5-lts"
   "local|ffmpeg7.1|"
   "aur|httptoolkit|"
-  "upstream|https://github.com/Twilight0/xconnect.git|xconnect|"
-  "upstream|https://github.com/Twilight0/polkit-aliveos.git|polkit-aliveos|"
-  "local|chuwi-hibox-firmware|"
+  "aur|xconnect|"
+  "aur|polkit-aliveos|"
+  "aur|chuwi-hibox-firmware|"
   "aur|yt-tui|"
   "aur|radio-tui|"
   # Sony Sixaxis (PS3 controller) pairing tools. The upstream repo carries a
@@ -75,7 +75,7 @@ PACKAGES=(
   # and sources the 0.1.0 tarball, so pinning it would build the old code
   # without the Bluetooth listing. The GTK front end needs xapp and gtk3;
   # the ncurses front end (sixaxis-tui) is what the control center launches.
-  "upstream|https://github.com/Twilight0/sixaxis-tools.git|sixaxis-tools|"
+  "aur|sixaxis-tools|"
 )
 
 echo "=== AliveOS Package Repository Builder ==="

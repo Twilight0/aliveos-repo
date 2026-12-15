@@ -24,11 +24,9 @@ jobs:
           pacman -Sy --noconfirm git base-devel sudo binutils libarchive grep intltool glib2-devel python clang libxml2
 
       - name: Install Bun
-        # bun builds the 9router-go web SPA assets. npm >= 11 blocks install
-        # scripts by default, so bun's postinstall has to be allowed.
+        # bun builds the 9router-go web SPA assets (now packaged in Arch extra).
         run: |
-          pacman -Sy --noconfirm nodejs npm
-          npm install -g --allow-scripts=bun bun
+          pacman -Sy --noconfirm bun
           bun --version
 
       - name: Checkout Code
