@@ -1,6 +1,6 @@
 pkgbase = nouveau-xanmod-lts-x64v2
 	pkgdesc = Prebuilt Nouveau kernel module with Fermi core, shader, and DDR3 memory reclocking for linux-xanmod-lts-linux-bin-x64v2
-	pkgver = 2.4.2
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/Twilight0/nouveau-dkms
 	install = nouveau-xanmod-lts-x64v2.install
@@ -8,10 +8,10 @@ pkgbase = nouveau-xanmod-lts-x64v2
 	license = GPL-2.0-only
 	makedepends = linux-xanmod-lts-linux-headers-bin-x64v2
 	makedepends = clang
-	depends = linux-xanmod-lts-linux-bin-x64v2=6.18.64-1
+	depends = linux-xanmod-lts-linux-bin-x64v2=6.18.68-1
 	optdepends = nouveau-utils: dynamic clock governor daemon, CLI management tool, and interactive TUI
 	provides = nouveau
-	provides = nouveau-dkms=2.4.2
+	provides = nouveau-dkms=3.1.0
 	provides = nouveau-cachyos-lts-v2
 	conflicts = nouveau-fermi-reclock-dkms
 	conflicts = nouveau-fermi-reclock-cachyos-lts-v2
@@ -24,8 +24,8 @@ pkgbase = nouveau-xanmod-lts-x64v2
 	source = nouveau.conf
 	source = nouveau-load.conf
 	sha256sums = 1426cea7f5c4959cfcaec78b4974cde3071f51eb9fdf9beedf38efae0bc6b9ad
-	sha256sums = 5a9e3208df35fe5e9fb6271b867289b9cacbd1d734849d62b92c14b97775246d
-	sha256sums = 326efac21bf858f7be0e41b21f2c585bfd1ef5b18dad9cce022685a4623bb090
+	sha256sums = bb9c5d2b21514845db039e0608ae26bd3f95fe3e051bca183205cdfeb67e6871
+	sha256sums = 8bb1cd01098e7c8f6afa287c8cc3d130632a3ceba44a810f0aa0fa68f554d825
 	sha256sums = 661930169e6914c8c1a174f1f45cfb885e38c6aff9ec5cfc7ea1d7a740a84e17
 
 pkgname = nouveau-xanmod-lts-x64v2

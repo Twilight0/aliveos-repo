@@ -1,14 +1,14 @@
 pkgbase = dell-xps-brightness-xanmod-lts-x64v2
 	pkgdesc = Prebuilt Dell XPS L702X EC hardware brightness driver for linux-xanmod-lts-linux-bin-x64v2
-	pkgver = 1.0.1
-	pkgrel = 2
+	pkgver = 1.1.0
+	pkgrel = 1
 	url = https://github.com/Twilight0/dell-xps-brightness-dkms
 	install = dell-xps-brightness-xanmod-lts-x64v2.install
 	arch = x86_64
 	license = GPL-2.0-or-later
 	makedepends = linux-xanmod-lts-linux-headers-bin-x64v2
 	makedepends = clang
-	depends = linux-xanmod-lts-linux-bin-x64v2
+	depends = linux-xanmod-lts-linux-bin-x64v2=6.18.68-1
 	provides = dell-xps-brightness
 	provides = dell-xps-brightness-cachyos-lts-v2
 	conflicts = dell-xps-brightness-dkms
@@ -17,8 +17,8 @@ pkgbase = dell-xps-brightness-xanmod-lts-x64v2
 	source = dell-xps-brightness.c
 	source = Makefile
 	source = dell-xps-brightness.conf
-	sha256sums = 2fe23b008a2d4ba2ff41c4aae2864849aef83668d7a388c059041b8b53b7860f
-	sha256sums = abaaf738c5ee608fd417a1f22e9bce249beaa7bc3c937970465b13e5d6bf1aed
+	sha256sums = 6e30e6c757f875310ee9424c7c42acacfbf575419b37a31aca616557934a0cb9
+	sha256sums = 195e4eba170daba9e256838b8a93ffaba3c4a3a2ee9bcfca7b6ebf5a353e39c2
 	sha256sums = 72d0efb0a0dc01a072200f6302b6de7aa34d07421e035de9307e3a32c7699e6d
 
 pkgname = dell-xps-brightness-xanmod-lts-x64v2
