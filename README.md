@@ -39,6 +39,7 @@ It is automatically compiled and updated via **GitHub Actions** and hosted using
 30. **`xradio-linux-armv7`** - Prebuilt binary XRadio XR819 wireless module (`xradio_wlan.ko`) for official Arch Linux ARM `linux-armv7`.
 31. **`radio-tui`** - Lightweight curses internet radio player with SomaFM and Radio Browser feeds, favorites, recently played stations, YouTube playback, filtering and live volume control.
 32. **`vulkan-cts`** - Khronos Vulkan Conformance Tests (`deqp-vk` / `deqp-vksc`).
+33. **`phonebox-bin`** - Turn an old Android phone into a desk panel with PC stats, media, and touch controls over USB or Wi-Fi (local fixed copy of AUR `phonebox-bin`, tracking upstream releases).
 
 ---
 

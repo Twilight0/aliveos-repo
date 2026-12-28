@@ -77,6 +77,7 @@ PACKAGES=(
   # the ncurses front end (sixaxis-tui) is what the control center launches.
   "aur|sixaxis-tools|"
   "aur|vulkan-cts|"
+  "local|phonebox-bin|"
 )
 
 echo "=== AliveOS Package Repository Builder ==="
