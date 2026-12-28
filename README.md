@@ -38,6 +38,7 @@ It is automatically compiled and updated via **GitHub Actions** and hosted using
 29. **`xradio-dkms-git`** - DKMS source driver for the Allwinner XRadio XR819 wireless chip.
 30. **`xradio-linux-armv7`** - Prebuilt binary XRadio XR819 wireless module (`xradio_wlan.ko`) for official Arch Linux ARM `linux-armv7`.
 31. **`radio-tui`** - Lightweight curses internet radio player with SomaFM and Radio Browser feeds, favorites, recently played stations, YouTube playback, filtering and live volume control.
+32. **`vulkan-cts`** - Khronos Vulkan Conformance Tests (`deqp-vk` / `deqp-vksc`).
 
 ---
 

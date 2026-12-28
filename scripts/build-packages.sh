@@ -76,6 +76,7 @@ PACKAGES=(
   # without the Bluetooth listing. The GTK front end needs xapp and gtk3;
   # the ncurses front end (sixaxis-tui) is what the control center launches.
   "aur|sixaxis-tools|"
+  "aur|vulkan-cts|"
 )
 
 echo "=== AliveOS Package Repository Builder ==="
