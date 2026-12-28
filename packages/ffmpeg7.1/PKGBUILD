@@ -142,6 +142,10 @@ prepare() {
   git cherry-pick -n bcfbf2bac8f9eeeedc407b40596f5c7aaa0d5b47
   git cherry-pick -n d0facac679faf45d3356dff2e2cb382580d7a521
 
+  # Fix build with Vulkan-Headers >= 1.4.370 (upstream commit 8538c65284):
+  # VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME was dropped from the headers.
+  sed -i 's/VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME/"VK_KHR_portability_subset"/g' libavutil/hwcontext_vulkan.c
+
 }
 
 build() {
